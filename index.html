@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Notepad</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="titlebar">
+    <input id="pageTitle" class="title-input" type="text" value="Page 1" aria-label="Page name">
+    <div class="file-actions">
+      <button id="openBtn" type="button">Open .docx</button>
+      <button id="downloadBtn" type="button">Download</button>
+      <button id="deleteBtn" type="button">Delete page</button>
+    </div>
+    <input id="fileInput" type="file" accept=".docx,.doc" hidden>
+  </header>
+
+  <div class="toolbar" role="toolbar" aria-label="Formatting">
+    <button type="button" data-cmd="undo" title="Undo">&#8630;</button>
+    <button type="button" data-cmd="redo" title="Redo">&#8631;</button>
+    <span class="sep"></span>
+    <select id="blockType" aria-label="Text style">
+      <option value="P">Normal</option>
+      <option value="H1">Heading 1</option>
+      <option value="H2">Heading 2</option>
+      <option value="H3">Heading 3</option>
+    </select>
+    <span class="sep"></span>
+    <button type="button" data-cmd="bold" title="Bold"><b>B</b></button>
+    <button type="button" data-cmd="italic" title="Italic"><i>I</i></button>
+    <button type="button" data-cmd="underline" title="Underline"><u>U</u></button>
+    <span class="sep"></span>
+    <button type="button" data-cmd="insertUnorderedList" title="Bulleted list">&bull; List</button>
+    <button type="button" data-cmd="insertOrderedList" title="Numbered list">1. List</button>
+    <span class="sep"></span>
+    <button type="button" data-cmd="justifyLeft" title="Align left">Left</button>
+    <button type="button" data-cmd="justifyCenter" title="Center">Center</button>
+    <button type="button" data-cmd="justifyRight" title="Align right">Right</button>
+  </div>
+
+  <nav class="tabs" aria-label="Pages">
+    <div id="tabList" class="tab-list"></div>
+    <button id="newBtn" type="button" class="new-tab" title="New page">+ New page</button>
+  </nav>
+
+  <main id="workspace" class="workspace">
+    <div id="page" class="page" contenteditable="true" spellcheck="true" aria-label="Page content"></div>
+    <div id="dropHint" class="drop-hint" hidden>Drop a .docx file to add it as a new page</div>
+  </main>
+
+  <footer class="statusbar">
+    <span id="status" aria-live="polite">Ready</span>
+    <span id="counts">0 words &middot; 0 characters</span>
+  </footer>
+
+  <script src="mammoth.browser.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

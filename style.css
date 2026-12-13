@@ -1,0 +1,162 @@
+:root {
+  --blue: #2b579a;
+  --blue-dark: #1f3f73;
+  --bar: #f3f3f3;
+  --line: #d4d4d4;
+  --desk: #e4e4e4;
+  --text: #222;
+  --ui-font: "Segoe UI", system-ui, -apple-system, sans-serif;
+  --page-font: Calibri, Carlito, "Segoe UI", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--ui-font);
+  font-size: 14px;
+  color: var(--text);
+  background: var(--desk);
+}
+
+button, select {
+  font: inherit;
+  color: inherit;
+  background: #fff;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  padding: 4px 9px;
+  cursor: pointer;
+}
+button:hover, select:hover { background: #e5eefb; border-color: #b9cdea; }
+button:focus-visible, select:focus-visible, .title-input:focus-visible {
+  outline: 2px solid #f5b400;
+  outline-offset: 1px;
+}
+
+/* Title bar */
+.titlebar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 14px;
+  background: var(--blue);
+  color: #fff;
+}
+.title-input {
+  flex: 1;
+  min-width: 0;
+  max-width: 360px;
+  font: inherit;
+  font-weight: 600;
+  color: #fff;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  padding: 4px 8px;
+}
+.title-input:hover, .title-input:focus { background: var(--blue-dark); border-color: #6f8fc7; }
+.file-actions { margin-left: auto; display: flex; gap: 6px; }
+.titlebar button { background: transparent; color: #fff; }
+.titlebar button:hover { background: var(--blue-dark); border-color: #6f8fc7; }
+
+/* Toolbar */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px;
+  padding: 6px 14px;
+  background: var(--bar);
+  border-bottom: 1px solid var(--line);
+}
+.toolbar button, .toolbar select { background: transparent; }
+.toolbar button:hover, .toolbar select:hover { background: #e5eefb; }
+.sep { width: 1px; height: 20px; margin: 0 6px; background: var(--line); }
+
+/* Page tabs */
+.tabs {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  padding: 6px 14px 0;
+  background: var(--bar);
+  border-bottom: 1px solid var(--line);
+}
+.tab-list { display: flex; gap: 2px; overflow-x: auto; min-width: 0; }
+.tab-list button {
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  background: #e9e9e9;
+  border: 1px solid var(--line);
+  border-bottom: none;
+  border-radius: 4px 4px 0 0;
+}
+.tab-list button[aria-current="page"] { background: #fff; font-weight: 600; color: var(--blue); }
+.new-tab { margin-bottom: 3px; background: transparent; }
+
+/* Workspace and page */
+.workspace {
+  position: relative;
+  flex: 1;
+  overflow: auto;
+  padding: 28px 16px 48px;
+}
+.page {
+  width: 8.5in;
+  max-width: 100%;
+  min-height: 11in;
+  margin: 0 auto;
+  padding: 1in;
+  background: #fff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+  font-family: var(--page-font);
+  font-size: 11pt;
+  line-height: 1.5;
+  outline: none;
+  overflow-wrap: anywhere;
+}
+.page h1 { font-size: 20pt; margin: 0.6em 0 0.3em; }
+.page h2 { font-size: 16pt; margin: 0.6em 0 0.3em; }
+.page h3 { font-size: 13pt; margin: 0.6em 0 0.3em; }
+.page p { margin: 0 0 0.7em; }
+.page ul, .page ol { margin: 0 0 0.7em; padding-left: 1.6em; }
+.page img { max-width: 100%; height: auto; }
+.page table { width: 100%; border-collapse: collapse; margin: 0 0 1em; }
+.page td, .page th { border: 1px solid #999; padding: 4px 8px; vertical-align: top; }
+
+/* Drag and drop */
+.drop-hint {
+  position: absolute;
+  inset: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  color: var(--blue);
+  background: rgba(229, 238, 251, 0.92);
+  border: 2px dashed var(--blue);
+  border-radius: 6px;
+  pointer-events: none;
+}
+.drop-hint[hidden] { display: none; }
+
+/* Status bar */
+.statusbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 4px 14px;
+  font-size: 12px;
+  color: #fff;
+  background: var(--blue);
+}
+
+@media (max-width: 700px) {
+  .page { padding: 0.6in 0.5in; min-height: 9in; }
+  .titlebar { flex-wrap: wrap; }
+  .file-actions { margin-left: 0; width: 100%; }
+}
