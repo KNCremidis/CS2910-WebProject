@@ -75,6 +75,27 @@ button:focus-visible, select:focus-visible, .title-input:focus-visible {
 .toolbar button:hover, .toolbar select:hover { background: #e5eefb; }
 .sep { width: 1px; height: 20px; margin: 0 6px; background: var(--line); }
 
+/* Color and highlight swatches */
+.swatch-group { display: inline-flex; align-items: center; gap: 4px; }
+.group-label { margin-right: 2px; font-size: 12px; color: #555; }
+.toolbar .swatch {
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  background: var(--c);
+  border: 1px solid #8a8a8a;
+  border-radius: 50%;
+}
+.toolbar .swatch:hover { background: var(--c); border-color: var(--blue); transform: scale(1.12); }
+.toolbar [data-hilite] { border-radius: 3px; }
+.toolbar .swatch-none {
+  background: #fff;
+  font-size: 14px;
+  line-height: 1;
+  color: #555;
+}
+.toolbar .swatch-none:hover { background: #fff; }
+
 /* Page tabs */
 .tabs {
   display: flex;

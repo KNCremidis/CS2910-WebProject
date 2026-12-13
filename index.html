@@ -28,9 +28,37 @@
       <option value="H3">Heading 3</option>
     </select>
     <span class="sep"></span>
+    <select id="fontName" aria-label="Font">
+      <option value="Calibri, Carlito, Arial, sans-serif">Calibri</option>
+      <option value="Times New Roman, Times, serif">Times New Roman</option>
+      <option value="Arial, Helvetica, sans-serif">Arial</option>
+      <option value="Courier New, Courier, monospace">Courier New</option>
+    </select>
+    <span class="sep"></span>
     <button type="button" data-cmd="bold" title="Bold"><b>B</b></button>
     <button type="button" data-cmd="italic" title="Italic"><i>I</i></button>
     <button type="button" data-cmd="underline" title="Underline"><u>U</u></button>
+    <span class="sep"></span>
+    <span class="swatch-group" role="group" aria-label="Text color">
+      <span class="group-label">Color</span>
+      <button type="button" class="swatch" data-fore="#000000" style="--c:#000000" title="Black text" aria-label="Black text"></button>
+      <button type="button" class="swatch" data-fore="#c00000" style="--c:#c00000" title="Red text" aria-label="Red text"></button>
+      <button type="button" class="swatch" data-fore="#e36c09" style="--c:#e36c09" title="Orange text" aria-label="Orange text"></button>
+      <button type="button" class="swatch" data-fore="#2e7d32" style="--c:#2e7d32" title="Green text" aria-label="Green text"></button>
+      <button type="button" class="swatch" data-fore="#00838f" style="--c:#00838f" title="Teal text" aria-label="Teal text"></button>
+      <button type="button" class="swatch" data-fore="#1f4e9c" style="--c:#1f4e9c" title="Blue text" aria-label="Blue text"></button>
+      <button type="button" class="swatch" data-fore="#7030a0" style="--c:#7030a0" title="Purple text" aria-label="Purple text"></button>
+      <button type="button" class="swatch" data-fore="#7f7f7f" style="--c:#7f7f7f" title="Gray text" aria-label="Gray text"></button>
+    </span>
+    <span class="sep"></span>
+    <span class="swatch-group" role="group" aria-label="Highlighter">
+      <span class="group-label">Highlight</span>
+      <button type="button" class="swatch" data-hilite="#fff176" style="--c:#fff176" title="Yellow highlight" aria-label="Yellow highlight"></button>
+      <button type="button" class="swatch" data-hilite="#a5f3a0" style="--c:#a5f3a0" title="Green highlight" aria-label="Green highlight"></button>
+      <button type="button" class="swatch" data-hilite="#ffb3d1" style="--c:#ffb3d1" title="Pink highlight" aria-label="Pink highlight"></button>
+      <button type="button" class="swatch" data-hilite="#a8d8ff" style="--c:#a8d8ff" title="Blue highlight" aria-label="Blue highlight"></button>
+      <button type="button" class="swatch swatch-none" data-hilite="transparent" title="Remove highlight" aria-label="Remove highlight">&times;</button>
+    </span>
     <span class="sep"></span>
     <button type="button" data-cmd="insertUnorderedList" title="Bulleted list">&bull; List</button>
     <button type="button" data-cmd="insertOrderedList" title="Numbered list">1. List</button>

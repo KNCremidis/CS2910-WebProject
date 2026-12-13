@@ -12,6 +12,7 @@
   var workspace = document.getElementById("workspace");
   var dropHint = document.getElementById("dropHint");
   var blockType = document.getElementById("blockType");
+  var fontName = document.getElementById("fontName");
 
   // Pages live only in memory, so they disappear when the tab is closed or reloaded.
   var pages = [];
@@ -145,11 +146,25 @@
     if (e.target.closest("button")) e.preventDefault();
   });
   document.querySelector(".toolbar").addEventListener("click", function (e) {
-    var btn = e.target.closest("button[data-cmd]");
+    var btn = e.target.closest("button");
     if (!btn) return;
+    var cmd, value = null;
+    if (btn.dataset.cmd) {
+      cmd = btn.dataset.cmd;
+    } else if (btn.dataset.fore) {
+      cmd = "foreColor"; value = btn.dataset.fore;
+    } else if (btn.dataset.hilite) {
+      cmd = "hiliteColor"; value = btn.dataset.hilite;
+    } else {
+      return;
+    }
     pageEl.focus();
-    document.execCommand(btn.dataset.cmd, false, null);
+    document.execCommand(cmd, false, value);
     updateCounts();
+  });
+  fontName.addEventListener("change", function () {
+    pageEl.focus();
+    document.execCommand("fontName", false, fontName.value);
   });
   blockType.addEventListener("change", function () {
     pageEl.focus();
@@ -159,6 +174,15 @@
     if (document.activeElement !== pageEl) return;
     var block = String(document.queryCommandValue("formatBlock")).toUpperCase();
     blockType.value = /^H[1-3]$/.test(block) ? block : "P";
+
+    // Show the font at the cursor if it is one of the four choices.
+    var family = String(document.queryCommandValue("fontName")).split(",")[0]
+      .replace(/["']/g, "").trim().toLowerCase();
+    for (var i = 0; i < fontName.options.length; i++) {
+      var first = fontName.options[i].value.split(",")[0].toLowerCase();
+      if (first === family) { fontName.selectedIndex = i; return; }
+    }
+    fontName.selectedIndex = 0;
   });
 
   // ---- Page-level actions ----
@@ -198,6 +222,9 @@
     });
     if (hasContent) { e.preventDefault(); e.returnValue = ""; }
   });
+
+  // Apply colors, highlights and fonts as inline CSS rather than <font> tags.
+  document.execCommand("styleWithCSS", false, true);
 
   // Start with one blank page.
   addPage("Page 1");
